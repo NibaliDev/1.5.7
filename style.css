@@ -37,6 +37,17 @@ summary {
     cursor: pointer;
 }
 
+* {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='32' height='32'><path d='M16.5 1v11M16.5 21v11M1 16.5h11M21 16.5h11' stroke='white' stroke-width='3'/><path d='M16.5 1v11M16.5 21v11M1 16.5h11M21 16.5h11' stroke='black' stroke-width='1'/><rect x='16' y='16' width='1' height='1' fill='black'/></svg>") 16 16, crosshair;
+}
+
 .m-key {
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M1 1 L1 19 L5.5 14.5 L8.5 21.5 L10.5 20.5 L7.5 13.5 L13.5 13.5 Z' fill='black' stroke='white' stroke-width='1' stroke-linejoin='miter'/></svg>") 1 1, pointer;
+}
+
+.history {
+    div {
+        border: 1px solid #ccc;
+        margin-bottom: 5px;
+    }
 }
