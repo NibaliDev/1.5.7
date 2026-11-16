@@ -1,0 +1,42 @@
+body {
+    font-family: monospace;
+    max-width: 700px;
+    margin: 20px auto;
+    padding: 0 10px;
+
+    display: flex;
+    gap: 20dvw;
+
+}
+
+#math-display {
+    width: 100%;
+    font: inherit;
+    font-size: 20px;
+    padding: 8px;
+    text-align: right;
+    box-sizing: border-box;
+    margin-bottom: 8px;
+}
+
+summary {
+    cursor: pointer;
+    margin: 8px 0 4px;
+}
+
+.math-row {
+    display: flex;
+    gap: 2px;
+    margin-bottom: 2px;
+}
+
+.m-key {
+    flex: 1;
+    font: inherit;
+    padding: 10px 0;
+    cursor: pointer;
+}
+
+.m-key {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M1 1 L1 19 L5.5 14.5 L8.5 21.5 L10.5 20.5 L7.5 13.5 L13.5 13.5 Z' fill='black' stroke='white' stroke-width='1' stroke-linejoin='miter'/></svg>") 1 1, pointer;
+}
