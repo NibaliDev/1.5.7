@@ -1,9 +1,13 @@
+import { Display } from './display.js';
+import { History } from './history.js';
+
+
 const display = document.getElementById('math-display');
 
-let history = [];
+let history = new History;
+let current = new Display(history.getId());
 
-// objekt med erättare för olika matematiska operationer så att math.js förstår
-const ersatt = {
+const ersattForMathJs = {
     'log(': 'log10(',
     'ln(': 'log(',
     'logb(': 'log(',
@@ -14,70 +18,84 @@ const ersatt = {
 };
 
 const alphabetArray = 'abcdefghijklmnopqrstuvwxyz'.split('');
+const numbers = '0123456789'.split('');
 
 function rakna(uttryck) {
-    for (let [fran, till] of Object.entries(ersatt)) { // få objektets items i form av en array med arrayer inuti; loopa igenom arrayen
-        uttryck = uttryck.split(fran).join(till); // byt ut så att math.js förstår
+    for (let [fran, till] of Object.entries(ersattForMathJs)) {
+        uttryck = uttryck.split(fran).join(till);
     }
 
-    let svar = math.evaluate(uttryck); // räkna ut
-    return math.format(svar, { precision: 12 }); // avrunda och skriv om till 10-expomemt om nödvändigt
-}
-
-function nasta(id) {
-    if (id === ''){
-        return 'a'; // säkerhet
-    }
-    const sista = id.at(-1); // hämta sista bokstaven
-
-    if (sista !== 'z') {
-        return id.slice(0, -1) + alphabetArray[alphabetArray.indexOf(sista) + 1]; // byt ut sista bokstaven mot den nästkommnade
-    }
-    return nasta(id.slice(0, -1)) + 'a'; // byt ut den näst sista bokstaven till den nästkommande; lägg till "a" på slutet
-}
-
-function getId() {
-    if (history.length === 0) return 'a'; // returnera "a" om det är den första beräkningen
-    return nasta(history[history.length - 1][0]); // om det inte är den första beräkningen, lista ut id:t
+    let svar = math.evaluate(uttryck);
+    return math.format(svar, { precision: 12 });
 }
 
 function displayHistory() {
     let historyTag = document.getElementById('history');
 
-    historyTag.innerHTML = history.map(([id, input, output]) => // mappa alla items i history
-        `<div>${id} ${input} = ${output}</div>`).join(''); // visa varje item med en div-tag genom template literals
+    historyTag.innerHTML = history.show();
+
+    display.innerHTML = current.show();
 }
 
 function onBtn (knapp){
-    const v = knapp.dataset.val;
+    const v = knapp;
 
-    let VL = display.value;
+    let VL = current.rad;
     let HL;
 
     if (v === 'clear') {
-        display.value = '';
+        current.clear();
     }
     else if (v === 'backspace'){
-        display.value = display.value.slice(0, -1);
+        current.backspace();
     }
     else if (v === 'enter'){
-        try { HL = rakna(display.value); }
+        try { HL = rakna(current.rad); }
         catch { HL = 'Fel'; }
 
-        display.value = "";
-        history.push([getId(), VL, HL]); // uppdatera historiken
+        history.add([current, HL]);
+        current = new Display(history.getId());
     }
     else{
-        display.value += v;
+        current.add(v);
     }
 
-    displayHistory(); // uppdatera historik-displayen
+    displayHistory();
+}
+
+function keyDown(event){
+    let key = event.key;
+    if (key in numbers){
+        onBtn(event.key);
+    }
+    else if (key == "Enter"){
+        onBtn("enter");
+    }
+}
+
+
+function onClickHistoryItem(event){
+    const clickedItem = event.target.closest('div[data-id]');
+    const id = clickedItem.dataset.id;
+    const HL = history.getHistoryItemHL(id);
+    
+    if (HL) {
+        current.add(HL);
+        displayHistory();
+    }
 }
 
 
 let mKeys = document.querySelectorAll('.m-key');
 
 mKeys.forEach(knapp => {
-    knapp.addEventListener('click', () => onBtn(knapp))
+    knapp.addEventListener('click', () => onBtn(knapp.dataset.val))
 });
 
+
+let historyTag = document.getElementById("history");
+
+historyTag.addEventListener('click', (event) => onClickHistoryItem(event));
+
+
+document.addEventListener("keydown", (event) => keyDown(event));
