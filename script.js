@@ -26,6 +26,11 @@ function rakna(uttryck) {
     }
 
     let svar = math.evaluate(uttryck);
+
+    if (typeof svar === 'number' && Math.abs(svar) < 1e-12) {
+        svar = 0;
+    }
+
     return math.format(svar, { precision: 12 });
 }
 
