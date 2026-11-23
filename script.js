@@ -1,5 +1,7 @@
 import { Display } from './display.js';
 import { History } from './history.js';
+import { calculate, calculationString } from './calculate.js';
+import { draw } from './plot.js';
 
 
 const display = document.getElementById('math-display');
@@ -7,32 +9,6 @@ const display = document.getElementById('math-display');
 let history = new History;
 let current = new Display(history.getId());
 
-const replaceForMathJs = {
-    'log(': 'log10(',
-    'ln(': 'log(',
-    'logb(': 'log(',
-    'π': 'pi', 'φ': 'phi', 'τ': 'tau', '∞': 'Infinity', '√2': 'sqrt(2)',
-    '≠': '!=', '≤': '<=', '≥': '>=', '°': ' deg',
-    'nCr(': 'combinations(', 'nPr(': 'permutations(',
-    'randInt(': 'randomInt(', 'rand(': 'random('
-};
-
-const alphabetArray = 'abcdefghijklmnopqrstuvwxyz'.split('');
-const numbers = '0123456789'.split('');
-
-function rakna(uttryck){
-    for (let [fran, till] of Object.entries(replaceForMathJs)) {
-        uttryck = uttryck.split(fran).join(till);
-    }
-
-    let svar = math.evaluate(uttryck);
-
-    if (typeof svar === 'number' && Math.abs(svar) < 1e-12) {
-        svar = 0;
-    }
-
-    return math.format(svar, { precision: 12 });
-}
 
 function displayHistory() {
     let historyTag = document.getElementById('history');
@@ -55,7 +31,7 @@ function onBtn (knapp){
         current.backspace();
     }
     else if (v === 'enter'){
-        try { HL = rakna(current.rad); }
+        try { HL = calculate(current.rad); }
         catch { HL = 'Fel'; }
 
         history.add([current, HL]);
@@ -137,7 +113,8 @@ function onClickHistoryItem(event){
 
 
 
-
+let plotBtn = document.getElementById("plotBtn");
+plotBtn.addEventListener('click', () => draw(calculationString(current.rad)))
 
 
 let mKeys = document.querySelectorAll('.m-key');

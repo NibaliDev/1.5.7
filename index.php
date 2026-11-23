@@ -6,7 +6,7 @@
     <title>Tekniskt Matematik-Tangentbord</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="panels-row">
 
     <div class="math-kbrd-container">
         <!-- Display -->
@@ -22,6 +22,9 @@
 
                 <!-- Rad 1: Avancerad analys & Konstanter -->
                 <div class="math-row">
+                    <button class="m-key fn" data-val="x">x</button>
+                    <button class="m-key fn" data-val="y">y</button>
+                    <button class="m-key fn" data-val="z">z</button>
                     <button class="m-key fn" data-val="sqrt(">√</button>
                     <button class="m-key fn" data-val="^2">x²</button>
                     <button class="m-key fn" data-val="^">xⁿ</button>
@@ -415,9 +418,23 @@
         <div id="history"></div>
     </div>
 
+    <div class="controls">
+        <h1>Graf</h1>
+        <button id="plotBtn">Plot</button>
+        <div id="plot"></div>
+    </div>
+
+    <div class="history">
+        <h1>AI</h1>
+        <div id="history"></div>
+    </div>
 
     
+    
+    <script src="https://unpkg.com"></script>
+    <script src="https://unpkg.com/function-plot/dist/function-plot.js"></script> 
     <script src="https://cdn.jsdelivr.net/npm/mathjs@13/lib/browser/math.js"></script>
     <script type="module" src="script.js"></script>
+    <script type="module" src="plot.js"></script>
 </body>
 </html>
