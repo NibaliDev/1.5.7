@@ -18,21 +18,35 @@ export class Display{
     }
 
 
-    show(){     
-        const htmlString = this._rad.map((item) => {
-        if (Array.isArray(item)) {
-            const [hue, HL] = item;
-            return `<p style="color: ${hue};">${HL}</p>`;
-        }
+    show(dataVisible = true){     
+        
 
-        return `<p style="color: ${this.hue};">${item}</p>`;
+        const htmlString = this._rad.map((item, index) => {
+            console.log(this._rad);
+            if (Array.isArray(item)){
+                const [hue, HL, id] = item;
+
+                if (!dataVisible){
+                    return `<p style="color: ${hue};">${id}</p>`;
+                }
+                else{
+                    return `<p style="color: ${hue};" data-index="${index}">${HL}</p>`;
+                }
+                
+            }
+
+            return `<p style="color: ${this.hue};" data-index="${index}">${item}</p>`;
         }).join('');
 
         return htmlString;
 
     }
 
-    get rad() {
+    showId(){
+        return `<p style="color: ${this.hue};">${this.id}</p>`;
+    }
+
+    get rad(){
         return this._rad.map(item => {
             if (Array.isArray(item)) {
                 return item[1];

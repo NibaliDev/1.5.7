@@ -6,7 +6,7 @@ export class History{
 
     show(){
         const value = this.items.map(([displayObj, output]) =>
-        `<div id="${displayObj.id}" data-id="${displayObj.id}">${displayObj.id} ${displayObj.show()} = ${output}</div>`
+        `<div id="${displayObj.id}" data-id="${displayObj.id}">${displayObj.showId()} ${displayObj.show()} = ${output}</div>`
         ).join('');
 
         return value;
@@ -34,7 +34,7 @@ export class History{
     getHistoryItemHL(id){
         for (let item of this.items){
             if (item[0].id === id){
-                return [item[0].hue, item[1]]
+                return [item[0].hue, item[1], id]
             }
     }}
 
