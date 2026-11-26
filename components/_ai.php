@@ -1,0 +1,107 @@
+<?php
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['action'] === 'chat') {
+    ini_set('display_errors', 0);
+    header('Content-Type: application/json');
+
+    $apiKey = '';
+    if (file_exists(__DIR__ . '/.env')) {
+        $env = parse_ini_file(__DIR__ . '/.env');
+        $apiKey = $env['XAI_API_KEY'] ?? '';
+    }
+
+    if ($apiKey === '') {
+        echo json_encode(['reply' => 'XAI_API_KEY saknas i .env']);
+        exit;
+    }
+
+    if (!function_exists('curl_init')) {
+        echo json_encode(['reply' => 'PHP cURL är inte aktiverat i php.ini']);
+        exit;
+    }
+
+    $input = json_decode(file_get_contents('php://input'), true);
+    $userMessage = trim($input['message'] ?? '');
+
+    if ($userMessage === '') {
+        echo json_encode(['reply' => 'Skriv en fråga först.']);
+        exit;
+    }
+
+    $data = [
+        'model' => 'grok-4.7',
+        'messages' => [
+            ['role' => 'system', 'content' => 'Du är en hjälpsam matematikassistent. Svara kortfattat på svenska.'],
+            ['role' => 'user', 'content' => $userMessage]
+        ]
+    ];
+
+    $ch = curl_init('https://x.ai');
+    curl_setopt_array($ch, [
+        CURLOPT_RETURNTRANSFER => true,
+        CURLOPT_POST => true,
+        CURLOPT_HTTPHEADER => [
+            'Content-Type: application/json',
+            'Accept: application/json',
+            'User-Agent: MathKeyboardApp/1.0', // Prevents Cloudflare from blocking empty PHP User-Agents
+            'Authorization: Bearer ' . $apiKey
+        ],
+        CURLOPT_POSTFIELDS => json_encode($data)
+    ]);
+
+
+    $response = curl_exec($ch);
+    $curlError = curl_error($ch);
+    curl_close($ch);
+
+    if ($curlError) {
+        echo json_encode(['reply' => 'cURL-fel: ' . $curlError]);
+        exit;
+    }
+
+    $result = json_decode($response, true);
+    $reply = $result['choices']['message']['content']
+        ?? $result['error']['message']
+        ?? $response;
+
+    echo json_encode(['reply' => $reply]);
+    exit;
+}
+?>
+
+
+
+<div class="ai-panel">
+    <h1>AI</h1>
+    <div id="ai-chat-log" style="border: 1px solid #ccc; padding: 8px; height: 200px; overflow-y: auto; margin-bottom: 6px;"></div>
+    <input type="text" id="ai-input" placeholder="Fråga om matte...">
+    <button id="ai-send-btn">Skicka</button>
+</div>
+
+<script>
+const aiInput = document.getElementById('ai-input');
+const aiLog = document.getElementById('ai-chat-log');
+const aiSendBtn = document.getElementById('ai-send-btn');
+
+async function sendAiMessage() {
+    const message = aiInput.value.trim();
+    if (!message) return;
+
+    aiLog.innerHTML += `<p><strong>Du:</strong> ${message}</p>`;
+    aiInput.value = '';
+
+    const res = await fetch('/1.5.7/components/_ai.php?action=chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message })
+    });
+
+    const data = await res.json();
+    aiLog.innerHTML += `<p><strong>AI:</strong> ${data.reply}</p>`;
+    aiLog.scrollTop = aiLog.scrollHeight;
+}
+
+aiSendBtn.addEventListener('click', sendAiMessage);
+aiInput.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') sendAiMessage();
+});
+</script>

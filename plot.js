@@ -7,8 +7,8 @@ export function draw(expr) {
     height: 300,
     grid: true,
     tip: {
-    xLine: true, // Dashed vertical line on hover
-    yLine: true  // Dashed horizontal line on hover
+    xLine: true,
+    yLine: true,
     },
     yAxis: { domain: [-10, 10] },
     xAxis: { domain: [-10, 10] },

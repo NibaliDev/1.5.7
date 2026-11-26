@@ -429,7 +429,7 @@
         <div id="history"></div>
     </div>
 
-    
+    <?php require __DIR__ . '/components/_ai.php'; ?>
     
     <script src="https://unpkg.com"></script>
     <script src="https://unpkg.com/function-plot/dist/function-plot.js"></script> 
