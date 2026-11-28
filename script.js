@@ -2,9 +2,10 @@ import { Display } from './display.js';
 import { History } from './history.js';
 import { calculate, calculationString } from './calculate.js';
 import { draw } from './plot.js';
-import { save, load } from './save.js';
+import { save, load, remove } from './save.js';
 
 const HISTORY_KEY = 'kalkylator-history';
+const AI_KEY = 'kalkylator-ai-chat';
 
 const display = document.getElementById('math-display');
 
@@ -141,11 +142,23 @@ function onClickHistoryItem(event){
     }
 }
 
+export function getCalcContext(){
+    return {
+        history: history.items.map(([row, out]) => `${row.id}: ${row.rad} = ${out}`),
+        current: current.rad
+    }
+}
+
 function init(){
     loadHistory()
 
+    let clearLocalStorage = document.getElementById('clearLocalStorage');
+    clearLocalStorage.addEventListener('click', () => { remove(HISTORY_KEY); remove(AI_KEY); displayContent(); });
+
     let clearHistoryBtn = document.getElementById('clearHistoryBtn');
-    clearHistoryBtn.addEventListener('click', () => {history.clear(); displayContent();});
+    clearHistoryBtn.addEventListener('click', () => { history.clear(); displayContent(); });
+
+    
 
     let plotBtn = document.getElementById('plotBtn');
     plotBtn.addEventListener('click', () => draw(calculationString(current.rad)));

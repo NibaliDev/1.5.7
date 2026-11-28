@@ -415,7 +415,7 @@
 
         <div class="history">
             <h1>Historik</h1>
-            <button id="clearHistoryBtn" class="btn">Rensa historik</button>
+            <button id="clearLocalStorage" class="btn">Rensa minne</button>
             <div id="history"></div>
         </div>
 
@@ -430,6 +430,10 @@
         </div>
 
         <?php require __DIR__ . '/components/_ai.php'; ?>
+    </div>
+
+    <div>
+        <button id="clearHistoryBtn" class="btn red">Rensa historik</button>
     </div>
 
     

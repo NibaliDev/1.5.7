@@ -20,7 +20,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
     }
 
     $input = json_decode(file_get_contents('php://input'), true);
-    $userMessage = trim($input['message'] ?? '');
+    $userMessage = trim($input['fullMessage'] ?? '');
 
     if ($userMessage === '') {
         echo json_encode(['reply' => 'Skriv en fråga först.']);
@@ -60,7 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
 
     $result = json_decode($response, true);
     $reply = $result['choices'][0]['message']['content']
-        ?? $result['error']['message']
+        ?? $result['error']['fullMessage']
         ?? $response;
 
     echo json_encode(['reply' => $reply]);
@@ -79,6 +79,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
 
 <script type="module">
 import { save, load } from '/1.5.7/save.js';
+import { getCalcContext } from '/1.5.7/script.js';
 
 const AI_KEY = 'kalkylator-ai-chat';
 
@@ -91,16 +92,23 @@ aiLog.innerHTML = storedMessages;
 
 
 async function sendAiMessage() {
-    const message = aiInput.value.trim();
+    let message = aiInput.value.trim();
     if (!message) return;
 
     aiLog.innerHTML += `<p><strong>Du:</strong> ${message}</p>`;
     aiInput.value = '';
 
+    let calc = getCalcContext();
+
+    let fullMessage = message;
+    fullMessage += `\n\nKalkylatorns historik:\n${calc.history.join('\n')}`;
+    fullMessage += `\n\nNuvarande uttryck: ${calc.current}`;
+    fullMessage += `\n\nTidigare chatt:\n${aiLog.innerHTML}`;
+
     const res = await fetch('/1.5.7/components/_ai.php?action=chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message })
+        body: JSON.stringify({ fullMessage })
     });
 
     const data = await res.json();
