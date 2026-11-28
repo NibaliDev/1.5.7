@@ -2,20 +2,44 @@ import { Display } from './display.js';
 import { History } from './history.js';
 import { calculate, calculationString } from './calculate.js';
 import { draw } from './plot.js';
+import { save, load } from './save.js';
 
+const HISTORY_KEY = 'kalkylator-history';
 
 const display = document.getElementById('math-display');
 
-let history = new History;
+const history = new History;
 let current = new Display(history.getId());
 
+function saveHistory(){
+    save(HISTORY_KEY, {
+        items: history.items.map(([row, out]) => ({ id: row.id, rad: row._rad, out })),
+        currentRad: current._rad
+    });
+}
 
-function displayHistory() {
+function loadHistory(){
+    const data = load(HISTORY_KEY);
+    if (!data) return;
+
+    history.items = data.items.map(({ id, row, out }) => {
+        const newDisplay = new Display(id);
+        newDisplay._rad = row;
+        return [newDisplay, out];
+    });
+
+    current = new Display(history.getId());
+    current._rad = data.currentRad ?? [];
+}
+
+function displayContent() {
     let historyTag = document.getElementById('history');
 
     historyTag.innerHTML = history.show();
 
     display.innerHTML = current.show(false);
+
+    saveHistory()
 }
 
 function onBtn (knapp){
@@ -42,7 +66,7 @@ function onBtn (knapp){
         console.log(v);
     }
 
-    displayHistory();
+    displayContent();
 }
 
 function setCursorToEnd(element) {
@@ -92,14 +116,14 @@ function addWithNormalKeyboard(event){
         event.preventDefault();
 
         current._rad.splice(start, count, event.data);
-        displayHistory();
+        displayContent();
         setCursorToEnd(display);
     }
     if (event.inputType === 'deleteContentBackward' && (count > 0 || start > 0)) {
         event.preventDefault();
 
         current._rad.splice(count ? start : start - 1, count || 1);
-        displayHistory();
+        displayContent();
         setCursorToEnd(display);
     }
 }
@@ -111,23 +135,32 @@ function onClickHistoryItem(event){
     
     if (data) {
         current.add(data);
-        displayHistory();
+        displayContent();
     }
 }
 
-let plotBtn = document.getElementById("plotBtn");
-plotBtn.addEventListener('click', () => draw(calculationString(current.rad)))
+function init(){
+    loadHistory()
+
+    let clearHistoryBtn = document.getElementById('clearHistoryBtn');
+    clearHistoryBtn.addEventListener('click', () => {history.clear(); displayContent();});
+
+    let plotBtn = document.getElementById('plotBtn');
+    plotBtn.addEventListener('click', () => draw(calculationString(current.rad)));
 
 
-let mKeys = document.querySelectorAll('.m-key');
+    let mKeys = document.querySelectorAll('.m-key');
 
-mKeys.forEach(knapp => {
-    knapp.addEventListener('click', () => onBtn(knapp.dataset.val))
-});
+    mKeys.forEach(knapp => {
+        knapp.addEventListener('click', () => onBtn(knapp.dataset.val))
+    });
 
-let historyTag = document.getElementById("history");
+    let historyTag = document.getElementById("history");
 
-historyTag.addEventListener('click', (event) => onClickHistoryItem(event));
+    historyTag.addEventListener('click', (event) => onClickHistoryItem(event));
 
 
-display.addEventListener('beforeinput', (event) => addWithNormalKeyboard(event));
+    display.addEventListener('beforeinput', (event) => addWithNormalKeyboard(event));
+}
+
+window.onload = init;

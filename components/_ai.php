@@ -42,7 +42,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
         CURLOPT_HTTPHEADER => [
             'Content-Type: application/json',
             'Accept: application/json',
-            'User-Agent: MathKeyboardApp/1.0', // Prevents Cloudflare from blocking empty PHP User-Agents
+            'User-Agent: MathKeyboardApp/1.0',
             'Authorization: Bearer ' . $apiKey
         ],
         CURLOPT_POSTFIELDS => json_encode($data)
@@ -74,13 +74,21 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
     <h1>AI</h1>
     <div id="ai-chat-log"></div>
     <input type="text" id="ai-input" placeholder="Fråga om matematik">
-    <button id="ai-send-btn">Skicka</button>
+    <button id="ai-send-btn" class="btn">Skicka</button>
 </div>
 
-<script>
+<script type="module">
+import { save, load } from '/1.5.7/save.js';
+
+const AI_KEY = 'kalkylator-ai-chat';
+
 const aiInput = document.getElementById('ai-input');
 const aiLog = document.getElementById('ai-chat-log');
 const aiSendBtn = document.getElementById('ai-send-btn');
+
+const storedMessages = load(AI_KEY, []);
+aiLog.innerHTML = storedMessages;
+
 
 async function sendAiMessage() {
     const message = aiInput.value.trim();

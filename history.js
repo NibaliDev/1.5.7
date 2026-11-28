@@ -12,7 +12,7 @@ export class History{
         return value;
     }
 
-    nasta(id) {
+    next(id){
         if (id === ''){
             return 'a';
         }
@@ -21,14 +21,18 @@ export class History{
         if (sista !== 'z') {
             return id.slice(0, -1) + this.alphabetArray[this.alphabetArray.indexOf(sista) + 1];
         }
-        return this.nasta(id.slice(0, -1)) + 'a';
+        return this.next(id.slice(0, -1)) + 'a';
     }
 
-    getId() {
+    clear(){
+        this.items = [];
+    }
+
+    getId(){
         if (this.items.length === 0) return 'a';
 
         const lastDisplayObj = this.items[this.items.length - 1][0];
-        return this.nasta(lastDisplayObj.id);
+        return this.next(lastDisplayObj.id);
     }
 
     getHistoryItemHL(id){

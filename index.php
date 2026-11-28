@@ -6,8 +6,8 @@
     <title>ECET-Kalkylator (experimentell)</title>
     <link rel="stylesheet" href="style.css">
 </head>
-<body class="panels-row">
-    <div class="column columns">
+<body>
+    <div class="calculations">
         <div>
             <!-- Display -->
             <div type="text" id="math-display" placeholder="0" contenteditable="true" inputmode="none" spellcheck="false"></div>
@@ -415,7 +415,7 @@
 
         <div class="history">
             <h1>Historik</h1>
-            <button id="clearHistoryBtn">Rensa historik</button>
+            <button id="clearHistoryBtn" class="btn">Rensa historik</button>
             <div id="history"></div>
         </div>
 
@@ -425,7 +425,7 @@
     <div class="tools">
         <div class="controls">
             <h1>Graf</h1>
-            <button id="plotBtn">Plot</button>
+            <button id="plotBtn" class="btn">Plot</button>
             <div id="plot"></div>
         </div>
 
