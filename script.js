@@ -39,10 +39,23 @@ function onBtn (knapp){
     }
     else{
         current.add(v);
+        console.log(v);
     }
 
     displayHistory();
 }
+
+function setCursorToEnd(element) {
+    const range = document.createRange();
+    range.selectNodeContents(element);
+
+    range.collapse(false);
+
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+}
+
 
 function getCursorIndex(domNode, cursorOffset) {
     if (!domNode) return current._rad.length;
@@ -80,19 +93,16 @@ function addWithNormalKeyboard(event){
 
         current._rad.splice(start, count, event.data);
         displayHistory();
-
+        setCursorToEnd(display);
     }
     if (event.inputType === 'deleteContentBackward' && (count > 0 || start > 0)) {
         event.preventDefault();
 
         current._rad.splice(count ? start : start - 1, count || 1);
         displayHistory();
-        console.log(display.innerHTML);
+        setCursorToEnd(display);
     }
 }
-
-
-
 
 function onClickHistoryItem(event){
     const clickedItem = event.target.closest('div[data-id]');
@@ -105,14 +115,6 @@ function onClickHistoryItem(event){
     }
 }
 
-
-
-
-
-
-
-
-
 let plotBtn = document.getElementById("plotBtn");
 plotBtn.addEventListener('click', () => draw(calculationString(current.rad)))
 
@@ -122,7 +124,6 @@ let mKeys = document.querySelectorAll('.m-key');
 mKeys.forEach(knapp => {
     knapp.addEventListener('click', () => onBtn(knapp.dataset.val))
 });
-
 
 let historyTag = document.getElementById("history");
 

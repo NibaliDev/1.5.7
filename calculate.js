@@ -23,11 +23,20 @@ export function calculationString(uttryck){
 export function calculate(uttryck){
     uttryck = calculationString(uttryck);
 
-    let svar = math.evaluate(uttryck);
+    const origSin = math.sin;
+    const origCos = math.cos;
+    const origTan = math.tan;
 
-    if (typeof svar === 'number' && Math.abs(svar) < 1e-12) {
-        svar = 0;
-    }
+    const EPS = 1e-12;
+    const nearInt = (k) => Math.abs(k - Math.round(k)) < EPS;
+
+    math.import({
+        sin: (x) => (typeof x === 'number' && nearInt(x / Math.PI)) ? 0 : origSin(x),
+        tan: (x) => (typeof x === 'number' && nearInt(x / Math.PI)) ? 0 : origTan(x),
+        cos: (x) => (typeof x === 'number' && nearInt(x / Math.PI - 0.5)) ? 0 : origCos(x)
+    }, { override: true });
+
+    let svar = math.evaluate(uttryck);
 
     return math.format(svar, { precision: 12 });
 }

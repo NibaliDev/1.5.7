@@ -3,27 +3,141 @@ body {
     max-width: 1100px;
     margin: 20px auto;
     padding: 0 10px;
-
     display: flex;
+    flex-wrap: wrap;
     align-items: flex-start;
     gap: 40px;
 }
 
+.math-kbrd-container {
+    flex: 1 1 320px;
+    min-width: 0;
+}
+
 #plot {
+    width: 30dvw;
+    min-width: 350px;
+}
+
+.tools {
+    flex: 1 1 100%;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    min-width: 0;
+}
+
+.tools > {
+    min-width: 0;
+}
+
+@media (min-width: 500px) {
+    .tools {
+        flex-direction: row;
+        align-items: flex-start;
+    }
+    .tools > * {
+        flex: 1 1 0;
+    }
+}
+
+.column{
+    border: 1px solid black;
+    width: 100dvw;
+}
+
+.columns{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+}
+
+.rows{
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.ai-panel{
+    border: 1px solid black;
+    
+    input{
+        border: 1px solid black;
+        height: 2dvh;
+        width: 10dvw;
+    }
+}
+
+
+@media (max-width: 600px) {
+    body { gap: 20px; }
+
+    .math-row {
+        gap: 3px;
+        margin-bottom: 3px;
+    }
+
+    .m-key {
+        font-size: 15px;
+        padding: 14px 0;
+    }
+}
+.m-key {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: clamp(11px, 3.4vw, 18px);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+@media (max-width: 480px) {
+    body {
+        gap: 16px;
+        padding: 0 6px;
+    }
+
+    #math-display {
+        height: 44px;
+        font-size: 18px;
+        padding: 0 6px;
+    }
+
+    .math-row {
+        gap: 2px;
+        margin-bottom: 2px;
+    }
+
+    .m-key {
+        font-size: clamp(10px, 3vw, 14px);
+        padding: 12px 0;
+    }
+
+    #ai-input,
+    #ai-send-btn {
+        font-size: 14px;
+        padding: 6px;
+    }
 }
 
 #math-display {
-  display: flex;
-  align-items: center;
-  height: 40px;
-  padding: 0 10px;
-  border: 1px solid #ccc;
-  border-radius: 4px;
-  background: #fff;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    align-content: flex-start;
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 56px;
+    padding: 6px 10px;
+    font-size: 24px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background: #fff;
 }
 
 #math-display p {
-  margin: 0;
+    margin: 0;
 }
 
 #math-display:empty::before {
@@ -38,14 +152,18 @@ summary {
 
 .math-row {
     display: flex;
-    gap: 2px;
-    margin-bottom: 2px;
+    gap: 4px;
+    margin-bottom: 4px;
 }
 
 .m-key {
     flex: 1;
+    min-width: 0;
     font: inherit;
-    padding: 10px 0;
+    font-size: clamp(11px, 3.4vw, 18px);
+    padding: 14px 0;
+    overflow: hidden;
+    white-space: nowrap;
     cursor: pointer;
 }
 
@@ -57,22 +175,74 @@ summary {
     cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='24' height='24'><path d='M1 1 L1 19 L5.5 14.5 L8.5 21.5 L10.5 20.5 L7.5 13.5 L13.5 13.5 Z' fill='black' stroke='white' stroke-width='1' stroke-linejoin='miter'/></svg>") 1 1, pointer;
 }
 
-.history,
 #history {
     display: flex;
     flex-direction: column;
     gap: 5px;
+    min-width: 0;
+    width: 100%;
 }
 
 #history > div {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     gap: 6px;
-    border: 1px solid #ccc;
+    box-sizing: border-box;
+    max-width: 100dvw;
+    border: 1px solid black;
     padding: 4px 8px;
-    white-space: nowrap;
+    font-size: clamp(12px, 3.4vw, 16px);
+    overflow-wrap: anywhere;
 }
 
 #history > div p {
     margin: 0;
+    min-width: 0;
+}
+
+.ai-panel {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    box-sizing: border-box;
+    padding: 8px;
+    border: 1px solid black;
+}
+
+.ai-panel h1 {
+    flex: 0 0 100%;
+    margin: 0 0 4px;
+    font-size: 1.2em;
+}
+
+.controls{
+    border: 1px solid black;
+}
+
+#ai-chat-log {
+    flex: 0 0 100%;
+    box-sizing: border-box;
+    height: 240px;
+    padding: 6px;
+    border: 1px solid #ccc;
+    background: #fff;
+    overflow-y: auto;
+}
+
+#ai-chat-log p {
+    margin: 0 0 6px;
+    overflow-wrap: anywhere;
+}
+
+#ai-input {
+    width: 50%;
+    font: inherit;
+    padding: 8px;
+}
+
+#ai-send-btn {
+    font: inherit;
+    padding: 8px 14px;
+    cursor: pointer;
 }

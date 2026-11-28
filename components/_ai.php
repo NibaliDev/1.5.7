@@ -30,12 +30,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
     $data = [
         'model' => 'grok-4.7',
         'messages' => [
-            ['role' => 'system', 'content' => 'Du är en hjälpsam matematikassistent. Svara kortfattat på svenska.'],
+            ['role' => 'system', 'content' => 'Du är en hjälpsam matematikassistent. Svara kortfattat på svenska. Använd vanlig text, ingen markdown.'],
             ['role' => 'user', 'content' => $userMessage]
         ]
     ];
 
-    $ch = curl_init('https://x.ai');
+    $ch = curl_init('https://api.x.ai/v1/chat/completions');
     curl_setopt_array($ch, [
         CURLOPT_RETURNTRANSFER => true,
         CURLOPT_POST => true,
@@ -59,7 +59,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
     }
 
     $result = json_decode($response, true);
-    $reply = $result['choices']['message']['content']
+    $reply = $result['choices'][0]['message']['content']
         ?? $result['error']['message']
         ?? $response;
 
@@ -72,8 +72,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
 
 <div class="ai-panel">
     <h1>AI</h1>
-    <div id="ai-chat-log" style="border: 1px solid #ccc; padding: 8px; height: 200px; overflow-y: auto; margin-bottom: 6px;"></div>
-    <input type="text" id="ai-input" placeholder="Fråga om matte...">
+    <div id="ai-chat-log"></div>
+    <input type="text" id="ai-input" placeholder="Fråga om matematik">
     <button id="ai-send-btn">Skicka</button>
 </div>
 
