@@ -106,6 +106,8 @@ async function sendAiMessage() {
     const data = await res.json();
     aiLog.innerHTML += `<p><strong>AI:</strong> ${data.reply}</p>`;
     aiLog.scrollTop = aiLog.scrollHeight;
+
+    save(AI_KEY, aiLog.innerHTML);
 }
 
 aiSendBtn.addEventListener('click', sendAiMessage);

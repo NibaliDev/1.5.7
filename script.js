@@ -13,7 +13,7 @@ let current = new Display(history.getId());
 
 function saveHistory(){
     save(HISTORY_KEY, {
-        items: history.items.map(([row, out]) => ({ id: row.id, rad: row._rad, out })),
+        items: history.items.map(([row, out]) => ({ id: row.id, row: row._rad, out })),
         currentRad: current._rad
     });
 }
@@ -30,9 +30,11 @@ function loadHistory(){
 
     current = new Display(history.getId());
     current._rad = data.currentRad ?? [];
+
+    displayContent();
 }
 
-function displayContent() {
+function displayContent(){
     let historyTag = document.getElementById('history');
 
     historyTag.innerHTML = history.show();
