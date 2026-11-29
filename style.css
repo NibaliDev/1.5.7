@@ -64,8 +64,6 @@ body {
     }
 }
 
-
-
 @media (max-width: 480px) {
     body {
         gap: 16px;

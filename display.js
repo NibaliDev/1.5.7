@@ -1,7 +1,7 @@
 export class Display{
     constructor(id) {
         this.id = id;
-        this._rad = [];
+        this._row = [];
         this.hue = this.getHue();
     }
 
@@ -17,12 +17,10 @@ export class Display{
         return `hsl(${hue}, 70%, 45%)`;
     }
 
-
     show(dataVisible = true){     
         
 
-        const htmlString = this._rad.map((item, index) => {
-            console.log(this._rad);
+        const htmlString = this._row.map((item, index) => {
             if (Array.isArray(item)){
                 const [hue, HL, id] = item;
 
@@ -46,8 +44,8 @@ export class Display{
         return `<p style="color: ${this.hue};">${this.id}</p>`;
     }
 
-    get rad(){
-        return this._rad.map(item => {
+    get row(){
+        return this._row.map(item => {
             if (Array.isArray(item)) {
                 return item[1];
             }
@@ -56,14 +54,14 @@ export class Display{
     }
 
     add(value){
-        this._rad.push(value);
+        this._row.push(value);
     }
 
     backspace(){
-        this._rad.pop();
+        this._row.pop();
     }
 
     clear(){
-        this._rad = [];
+        this._row = [];
     }
 }

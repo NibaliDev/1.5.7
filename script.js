@@ -15,7 +15,7 @@ let current = new Display(history.getId());
 function saveHistory(){
     save(HISTORY_KEY, {
         items: history.items.map(([row, out]) => ({ id: row.id, row: row._rad, out })),
-        currentRad: current._rad
+        currentRad: current._row
     });
 }
 
@@ -25,12 +25,12 @@ function loadHistory(){
 
     history.items = data.items.map(({ id, row, out }) => {
         const newDisplay = new Display(id);
-        newDisplay._rad = row;
+        newDisplay._row = row;
         return [newDisplay, out];
     });
 
     current = new Display(history.getId());
-    current._rad = data.currentRad ?? [];
+    current._row = data.currentRad ?? [];
 
     displayContent();
 }
@@ -48,7 +48,7 @@ function displayContent(){
 function onBtn (knapp){
     const v = knapp;
 
-    let VL = current.rad;
+    let VL = current.row;
     let HL;
 
     if (v === 'clear') {
@@ -58,7 +58,7 @@ function onBtn (knapp){
         current.backspace();
     }
     else if (v === 'enter'){
-        try { HL = calculate(current.rad); }
+        try { HL = calculate(current.row); }
         catch { HL = 'Fel'; }
 
         history.add([current, HL]);
@@ -66,7 +66,6 @@ function onBtn (knapp){
     }
     else{
         current.add(v);
-        console.log(v);
     }
 
     displayContent();
@@ -83,9 +82,8 @@ function setCursorToEnd(element) {
     selection.addRange(range);
 }
 
-
 function getCursorIndex(domNode, cursorOffset) {
-    if (!domNode) return current._rad.length;
+    if (!domNode) return current._row.length;
 
     let parentElement = domNode;
     if (domNode.nodeType === Node.TEXT_NODE) {
@@ -104,7 +102,7 @@ function getCursorIndex(domNode, cursorOffset) {
         return 0;
     }
 
-    return current._rad.length;
+    return current._row.length;
 }
 
 
@@ -113,19 +111,17 @@ function addWithNormalKeyboard(event){
     const start = getCursorIndex(range?.startContainer, range?.startOffset);
     const count = getCursorIndex(range?.endContainer, range?.endOffset) - start;
 
-    console.log(range?.startOffset);
-
     if (event.inputType === 'insertText' && event.data) {
         event.preventDefault();
 
-        current._rad.splice(start, count, event.data);
+        current._row.splice(start, count, event.data);
         displayContent();
         setCursorToEnd(display);
     }
     if (event.inputType === 'deleteContentBackward' && (count > 0 || start > 0)) {
         event.preventDefault();
 
-        current._rad.splice(count ? start : start - 1, count || 1);
+        current._row.splice(count ? start : start - 1, count || 1);
         displayContent();
         setCursorToEnd(display);
     }
@@ -144,25 +140,36 @@ function onClickHistoryItem(event){
 
 export function getCalcContext(){
     return {
-        history: history.items.map(([row, out]) => `${row.id}: ${row.rad} = ${out}`),
-        current: current.rad
+        history: history.items.map(([row, out]) => `${row.id}: ${row.row} = ${out}`),
+        current: current.row
     }
+}
+
+function clearStorage(){
+    console.log("Rensar minne...");
+
+    history.clear();
+    current.clear();
+    const aiLog = document.getElementById('ai-chat-log');
+    aiLog.innerHTML = '';
+
+    displayContent();
+        
+    remove(HISTORY_KEY);
+    remove(AI_KEY);
 }
 
 function init(){
     loadHistory()
 
     let clearLocalStorage = document.getElementById('clearLocalStorage');
-    clearLocalStorage.addEventListener('click', () => { remove(HISTORY_KEY); remove(AI_KEY); displayContent(); });
+    clearLocalStorage.addEventListener('click', clearStorage);
 
     let clearHistoryBtn = document.getElementById('clearHistoryBtn');
     clearHistoryBtn.addEventListener('click', () => { history.clear(); displayContent(); });
 
-    
-
     let plotBtn = document.getElementById('plotBtn');
-    plotBtn.addEventListener('click', () => draw(calculationString(current.rad)));
-
+    plotBtn.addEventListener('click', () => draw(calculationString(current.row)));
 
     let mKeys = document.querySelectorAll('.m-key');
 
@@ -173,7 +180,6 @@ function init(){
     let historyTag = document.getElementById("history");
 
     historyTag.addEventListener('click', (event) => onClickHistoryItem(event));
-
 
     display.addEventListener('beforeinput', (event) => addWithNormalKeyboard(event));
 }

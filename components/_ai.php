@@ -68,8 +68,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_GET['action']) && $_GET['ac
 }
 ?>
 
-
-
 <div class="ai-panel">
     <h1>AI</h1>
     <div id="ai-chat-log"></div>

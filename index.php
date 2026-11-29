@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>ECET-Kalkylator (experimentell)</title>
+    <title>Vetenskaplig Kalkylator</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -415,7 +415,7 @@
 
         <div class="history">
             <h1>Historik</h1>
-            <button id="clearLocalStorage" class="btn">Rensa minne</button>
+            <button id="clearHistoryBtn" class="btn">Rensa historik</button>
             <div id="history"></div>
         </div>
 
@@ -433,13 +433,9 @@
     </div>
 
     <div>
-        <button id="clearHistoryBtn" class="btn red">Rensa historik</button>
+        <button id="clearLocalStorage" class="btn red">Rensa minne</button>
     </div>
 
-    
-
-    
-    
     <script src="https://unpkg.com"></script>
     <script src="https://unpkg.com/function-plot/dist/function-plot.js"></script> 
     <script src="https://cdn.jsdelivr.net/npm/mathjs@13/lib/browser/math.js"></script>

@@ -12,5 +12,5 @@ export function load(key, fallback = null) {
 }
 
 export function remove(key) {
-    try { localStorage.removeItem(key); } catch {}
+    try { localStorage.removeItem(key); } catch {console.log("Lyckades inte rensa localStorage.")}
 }

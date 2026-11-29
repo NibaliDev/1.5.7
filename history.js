@@ -45,6 +45,4 @@ export class History{
     add(value){
         this.items.push(value);
     }
-
-
 }
