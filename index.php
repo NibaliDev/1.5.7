@@ -433,7 +433,7 @@
     </div>
 
     <div>
-        <button id="clearLocalStorage" class="btn red">Rensa minne</button>
+        <button id="clearLocalStorage" class="btn red">Rensa lagring</button>
     </div>
 
     <script src="https://unpkg.com"></script>

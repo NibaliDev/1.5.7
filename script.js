@@ -146,7 +146,7 @@ export function getCalcContext(){
 }
 
 function clearStorage(){
-    console.log("Rensar minne...");
+    console.log("Rensar lagring...");
 
     history.clear();
     current.clear();
